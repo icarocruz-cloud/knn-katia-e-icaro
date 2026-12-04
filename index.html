@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAD U2 — Interface do SGF (KNN / Curva ABC)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Interface do SGF — Estatística e KNN</h1>
+  <p>Sistemas de Apoio à Decisão · UCSAL 2026.2 · Prof. Rafael Bispo · Trabalho prático da U2</p>
+</header>
+
+<main>
+  <section id="identificacao">
+    <h2>1. Identificação</h2>
+    <table class="info">
+      <tr><th>Equipe</th><td>Equipe Katia &amp; Ícaro</td></tr>
+      <tr><th>Integrantes</th><td>Katia Noblat · Ícaro Mocitaíba Cerqueira da Cruz</td></tr>
+      <tr><th>Planilha SGF</th><td id="id-arquivo"></td></tr>
+      <tr><th>Registros considerados</th><td id="id-registros"></td></tr>
+      <tr><th>Origem dos dados</th><td>Os dados foram copiados da planilha para <code>dados.js</code> (nenhum registro inventado). Os indicadores e o KNN são <b>calculados em tempo real</b> no navegador a partir desses dados. Só a divisão treino/teste foi copiada do laboratório KNN.</td></tr>
+    </table>
+  </section>
+
+  <section id="estatistica">
+    <h2>2. Indicadores da base</h2>
+    <div class="cards" id="cards"></div>
+    <p class="nota">A coluna “Conferência” compara o valor calculado aqui com o valor da planilha (aba <code>01_BASE_TRATADA</code>) ou do relatório “Base Geral × DATASET_03”. Correlação não comprova causa e efeito.</p>
+  </section>
+
+  <section id="knn">
+    <h2>3. Consulta KNN</h2>
+    <p>Atributos (X): <b>QTD</b> (unidade do item) e <b>VLR_UNIT</b> (R$). Alvo (y): <b>CLASSE_ABC</b>, que não entra em X. Padronização com StandardScaler (média e desvio do treino), distância euclidiana e os 21 itens de treino do laboratório.</p>
+
+    <div class="form">
+      <label>Item da base (opcional)
+        <select id="sel-item"><option value="">— digitar valores —</option></select>
+      </label>
+      <label>QTD
+        <input id="in-qtd" type="text" inputmode="decimal" placeholder="ex.: 2">
+      </label>
+      <label>VLR_UNIT (R$)
+        <input id="in-vlr" type="text" inputmode="decimal" placeholder="ex.: 220,00">
+      </label>
+      <label>k
+        <select id="sel-k"><option value="3">3</option><option value="5">5</option></select>
+      </label>
+      <button id="bt-consultar">Classificar</button>
+      <button id="bt-desafio" class="sec">Item-desafio do laboratório (2; R$ 220)</button>
+      <button id="bt-limpar" class="sec">Limpar</button>
+    </div>
+
+    <div id="resultado" class="resultado vazio">Preencha QTD e VLR_UNIT e clique em <b>Classificar</b>.</div>
+  </section>
+
+  <section id="interpretacao">
+    <h2>4. Interpretação</h2>
+    <p id="interp-dinamica" class="destaque"></p>
+    <p>O KNN dá uma <b>pista</b>: indica a qual classe pertencem os itens históricos mais parecidos em quantidade e preço unitário. A Curva ABC depende do <b>valor total de cada item comparado com o orçamento inteiro</b> (ordenação e percentual acumulado). Por isso a classe prevista não é uma nova classificação ABC. Ela não substitui o cálculo da curva com o orçamento completo nem o julgamento sobre valor total, criticidade técnica do item (por exemplo, um disjuntor de entrada barato mas essencial) e composição da curva. Com só 30 itens e poucos itens A, o modelo acerta bem a classe C e erra mais em A e B (veja a conferência abaixo).</p>
+  </section>
+
+  <section id="verificacao">
+    <h2>5. Conferência com o laboratório KNN</h2>
+    <p>Classificação dos 9 itens de teste recalculada aqui, comparada com o resultado do laboratório (<code>Atividade_SAD_KNN_Katia_Icaro.pdf</code>: k=3 → 6/9 = 66,67%; k=5 → 7/9 = 77,78%; classe mais confundida: B).</p>
+    <div id="conferencia"></div>
+  </section>
+
+  <section id="dados">
+    <h2>6. Base utilizada</h2>
+    <details>
+      <summary>Ver os 30 registros (ordem da Curva ABC)</summary>
+      <div class="rolagem"><table id="tab-base"></table></div>
+    </details>
+  </section>
+</main>
+
+<footer>Protótipo acadêmico. HTML, CSS e JavaScript nativos, sem internet e sem instalação.</footer>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

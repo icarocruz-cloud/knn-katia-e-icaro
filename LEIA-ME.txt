@@ -1,0 +1,47 @@
+SAD — PROJETO DE INTERFACE DA U2 (UCSAL 2026.2 — Prof. Rafael Bispo)
+Equipe Katia & Ícaro: Katia Noblat · Ícaro Mocitaíba Cerqueira da Cruz
+
+ARQUIVOS
+- index.html ......... página principal (abrir este arquivo)
+- style.css / app.js . aparência e cálculos (JavaScript nativo, sem bibliotecas)
+- dados.js ........... cópia dos 30 itens da aba 02_CURVA_ABC (QTD, VLR UNIT, TOTAL,
+                       CLASSE) e da divisão treino/teste do laboratório KNN
+- base/DATASET_03_TRATADA_CURVA_ABC_COM_DISPERSAO.xlsx ... planilha original, preservada
+- evidencia_valida.png / evidencia_erro.png .............. capturas da interface
+
+ORIGEM DE CADA INDICADOR (todos calculados em tempo real a partir de dados.js)
+- Média, mediana, desvio-padrão e CV: coluna TOTAL (R$) da aba 02_CURVA_ABC.
+  Conferidos com a aba 01_BASE_TRATADA (média R$ 5.304,54; desvio populacional
+  R$ 10.378,66) e com o relatório "Base Geral × DATASET_03" (mediana R$ 889,05;
+  desvio amostral R$ 10.556,08; CV 199%).
+- Pearson QTD × VLR_UNIT = −0,1357 (relatório: −0,14).
+- KNN: X = QTD e VLR_UNIT; y = CLASSE. Configuração do laboratório: treino/teste
+  70/30 (random_state=42, stratify=y), StandardScaler ajustado só no treino, distância
+  euclidiana, k = 3 e k = 5. O KNN é recalculado no navegador e reproduz o laboratório
+  (Atividade_SAD_KNN_Katia_Icaro.pdf): k=3 → 6/9 (66,67%), k=5 → 7/9 (77,78%).
+  Os resultados que o PDF chamava de preliminares foram conferidos com o
+  scikit-learn 1.9 e batem.
+
+COMO ABRIR
+Extrair o ZIP e dar dois cliques em index.html. Funciona sem internet e sem instalar nada.
+
+SEQUÊNCIA PARA TESTAR
+1. Seção 2: conferir os quatro indicadores (cada um mostra "✔ confere").
+2. Seção 3, consulta válida: clicar em "Item-desafio do laboratório (2; R$ 220)".
+   Resultado: classe C, com vizinhos C, C e B (igual ao laboratório).
+   Também dá para escolher um item da lista, ou digitar QTD e VLR_UNIT, mudar k e
+   clicar em "Classificar".
+3. Seção 3, caso inválido: deixar QTD vazio e digitar "abc" em VLR_UNIT e clicar em
+   "Classificar". Aparece uma mensagem em vermelho e a consulta não é executada.
+   Zero, número negativo e texto também são recusados.
+4. Seção 5: matrizes de confusão com k=3 e k=5 comparadas com o laboratório.
+
+LIMITAÇÕES DO PROTÓTIPO
+- Base pequena: 30 itens, só 4 de classe A. O modelo acerta a classe C, mas erra os
+  itens A do teste e confunde a classe B.
+- A divisão treino/teste foi copiada do laboratório (não é sorteada de novo no navegador).
+- A classe prevista não é uma nova Curva ABC. A curva depende do valor total de cada
+  item dentro do orçamento completo. O resultado não substitui o julgamento sobre valor
+  total, criticidade técnica e composição da curva.
+- Correlação não indica causa e efeito.
+- Valores acima do maior valor do treino são aceitos, mas aparecem com aviso de extrapolação.
